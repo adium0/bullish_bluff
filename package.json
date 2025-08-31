@@ -1,0 +1,30 @@
+{
+  "name": "bluff-game",
+  "version": "1.0.0",
+  "description": "Web3 multiplayer card game on Avalanche blockchain",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "npm run dev --workspace=apps/frontend",
+    "dev:backend": "npm run dev --workspace=apps/backend",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "test:contracts": "npm run test --workspace=apps/contracts",
+    "deploy:contracts": "npm run deploy --workspace=apps/contracts",
+    "install:all": "npm install && npm run install:frontend && npm run install:backend && npm run install:contracts",
+    "install:frontend": "npm install --workspace=apps/frontend",
+    "install:backend": "npm install --workspace=apps/backend",
+    "install:contracts": "npm install --workspace=apps/contracts"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
